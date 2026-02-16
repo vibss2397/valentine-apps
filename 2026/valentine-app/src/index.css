@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Domain Expansion: Unlimited Void Background */
+  .void-gradient {
+    background: radial-gradient(
+      ellipse at center,
+      #1a0a2e 0%,
+      #0d0015 35%,
+      #050208 65%,
+      #000000 100%
+    );
+  }
+
+  .void-vignette {
+    background: radial-gradient(
+      circle at center,
+      transparent 0%,
+      transparent 25%,
+      rgba(0, 0, 0, 0.3) 60%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+
+  /* Rotating star field container */
+  .star-field {
+    animation: void-rotate 60s linear infinite;
+    transform-origin: center center;
+    will-change: transform;
+    contain: layout style;
+  }
+
+  /* Individual star with twinkle */
+  .star {
+    animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+  }
+}
+
+@keyframes void-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: var(--star-opacity, 0.7);
+  }
+  50% {
+    opacity: calc(var(--star-opacity, 0.7) * 0.4);
+  }
+}
+
+/* Glitch jitter animation for text scramble */
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+/* Noise/static overlay texture */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Electric arc animation */
+.electric-arc path {
+  stroke-dasharray: 100;
+  animation: electric-dash 0.5s linear infinite;
+}
+
+@keyframes electric-dash {
+  0% {
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 4px rgba(168, 85, 247, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(168, 85, 247, 1)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
+  }
+  100% {
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 4px rgba(168, 85, 247, 0.6));
+  }
+}
+
+/* Pulsing energy ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+}
+
+/* Touch manipulation - prevent double-tap zoom on mobile */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .star-field,
+  .electric-arc path,
+  .noise-overlay {
+    animation: none !important;
+  }
+  
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
